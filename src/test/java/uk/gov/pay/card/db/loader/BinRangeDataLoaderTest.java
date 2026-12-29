@@ -62,12 +62,13 @@ public class BinRangeDataLoaderTest {
         CardInformationStore cardInformationStore = mock(CardInformationStore.class);
         worldpayBinRangeLoader.loadDataTo(cardInformationStore);
 
-        verify(cardInformationStore, times(3)).put(cardInformationArgumentCaptor.capture());
+        verify(cardInformationStore, times(4)).put(cardInformationArgumentCaptor.capture());
         
         assertThat(cardInformationArgumentCaptor.getAllValues(), containsInAnyOrder(
                 new CardInformation("discover", CardType.CREDIT_DEBIT, "DISCOVER", 712211110000000000L, 712214009999999999L, true, PrepaidStatus.PREPAID),
                 new CardInformation("american-express", CardType.CREDIT, "AMEX", 371449635000000000L, 371449635999999999L, false, PrepaidStatus.NOT_PREPAID),
-                new CardInformation("master-card", CardType.CREDIT, "MC", 222100000000000000L, 222100000999999999L, false, PrepaidStatus.NOT_PREPAID)
+                new CardInformation("master-card", CardType.CREDIT, "MC", 222100000000000000L, 222100000999999999L, false, PrepaidStatus.NOT_PREPAID),
+                new CardInformation("visa", CardType.DEBIT, "VISA DEBIT", 400005665000000000L, 400005665999999999L, false, PrepaidStatus.NOT_PREPAID)
         ));
     }
 
