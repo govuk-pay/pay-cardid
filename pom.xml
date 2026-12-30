@@ -14,7 +14,7 @@
         <pay-java-commons.version>1.0.20261229104506</pay-java-commons.version>
         <prometheus.version>0.16.0</prometheus.version>
         <surefire.version>3.7.0</surefire.version>
-        <pact.version>4.7.7</pact.version>
+        <pact.version>4.7.8</pact.version>
         <PACT_BROKER_URL/>
         <PACT_BROKER_USERNAME/>
         <PACT_BROKER_PASSWORD/>
